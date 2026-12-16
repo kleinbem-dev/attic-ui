@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@source "../node_modules/@kleinbem/web-config";
+@import "@kleinbem/web-config/theme";
+@import "@kleinbem/web-config/base.css";
+@import "@kleinbem/web-config/badges.css";
+
+.glass-panel {
+	background: color-mix(in srgb, var(--color-surface) 78%, transparent);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	border: 1px solid var(--color-line);
+}
+
+.light .glass-panel,
+[data-theme="light"] .glass-panel {
+	background: color-mix(in srgb, #ffffff 82%, transparent);
+}
