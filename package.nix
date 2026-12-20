@@ -17,7 +17,7 @@ buildNpmPackage (finalAttrs: {
     hash = "sha256-woIULw/zSGgHmh6hZ/s4q/4xcUColTskWosdUs0nzvg=";
   };
 
-  npmDepsHash = "sha256-C/lqgDSuMdYT/L3JXSfKf995bqGHWCrWRf9n3+IPc1w=";
+  npmDepsHash = "sha256-2qDBJJZZzdiBoJ8KDwLq5Jr16G6tkAkmyWbG3W8evdc=";
   # npm 11 creates _cacache/tmp when installing git dependencies from the offline cache.
   makeCacheWritable = true;
 
