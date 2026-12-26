@@ -202,7 +202,7 @@
 						aria-current={i === historyTrail.length - 1 ? 'step' : undefined}
 						onclick={() => selectHash(item.hash)}
 						class="truncate max-w-[150px] px-1.5 py-0.5 rounded transition-colors text-[11px] font-mono cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent {i === historyTrail.length - 1
-							? 'font-semibold text-accent bg-accent/10 border border-accent/20'
+							? 'font-semibold text-accent-soft-fg bg-accent-soft border border-accent/20'
 							: 'text-fg hover:text-heading hover:bg-surface'}"
 						title={`${item.label} (${item.hash})`}
 					>
@@ -247,7 +247,7 @@
 								tabindex={selected ? 0 : -1}
 								onclick={() => (activeTab = tab.id)}
 								class="text-xs font-semibold px-2 py-1 rounded-md transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent {selected
-									? 'bg-accent/10 text-accent'
+									? 'bg-accent-soft text-accent-soft-fg'
 									: 'text-muted hover:text-heading'}"
 							>
 								{tab.label}
@@ -255,7 +255,7 @@
 						{/each}
 					</div>
 					{#if source}
-						<span class="rounded bg-accent/10 border border-accent/20 px-2 py-0.5 text-[10px] font-mono text-accent font-medium">
+						<span class="rounded bg-accent-soft border border-accent/20 px-2 py-0.5 text-[10px] font-mono text-accent-soft-fg font-medium">
 							{source}
 						</span>
 					{/if}
@@ -327,7 +327,7 @@
 						<div class="rounded-xl border border-line bg-bg p-3">
 							<div class="text-[11px] text-muted mb-1">Compression</div>
 							<div class="flex items-center gap-1.5">
-								<span class="rounded bg-accent/10 px-1.5 py-0.5 font-mono text-xs text-accent font-semibold">
+								<span class="rounded bg-accent-soft px-1.5 py-0.5 font-mono text-xs text-accent-soft-fg font-semibold">
 									{narInfo.compression}
 								</span>
 								{#if narInfo.narSize > 0 && narInfo.fileSize > 0}
@@ -364,7 +364,7 @@
 						{#if narInfo.deriver}
 							<div>
 								<span class="text-muted block text-[10px] uppercase tracking-wider font-sans">Deriver (.drv)</span>
-								<span class="text-accent break-all">{formatStoreEntry(narInfo.deriver)}</span>
+								<span class="text-accent-soft-fg break-all">{formatStoreEntry(narInfo.deriver)}</span>
 							</div>
 						{/if}
 						{#if narInfo.sig && narInfo.sig.length > 0}

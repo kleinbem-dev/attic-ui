@@ -146,7 +146,7 @@
 					type="button"
 					aria-pressed={showToken}
 					onclick={() => (showToken = !showToken)}
-					class="text-[11px] text-accent hover:underline cursor-pointer px-1 rounded focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
+					class="text-[11px] text-accent-soft-fg hover:underline cursor-pointer px-1 rounded focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
 				>
 					{showToken ? 'Hide' : 'Show'}
 				</button>
@@ -180,7 +180,7 @@
 					<span aria-hidden="true" class="text-sm">🔒</span>
 					<span>Cache is reachable and operational. Supply a bearer token to inspect private store paths.</span>
 				</div>
-				<span class="text-[10px] font-mono text-accent font-semibold uppercase tracking-wider shrink-0">Private Cache</span>
+				<span class="text-[10px] font-mono text-accent-soft-fg font-semibold uppercase tracking-wider shrink-0">Private Cache</span>
 			</div>
 		{/if}
 
@@ -213,7 +213,7 @@
 				<button
 					type="button"
 					onclick={() => clipboard.copy(String(cacheInfo.priority), 'priority')}
-					class="rounded bg-accent/10 hover:bg-accent/20 px-2 py-0.5 font-mono text-[10px] font-semibold {clipboard.failedId === 'priority' ? 'text-status-danger' : 'text-accent'} transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
+					class="rounded bg-accent-soft hover:bg-accent/20 px-2 py-0.5 font-mono text-[10px] font-semibold {clipboard.failedId === 'priority' ? 'text-status-danger' : 'text-accent-soft-fg'} transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
 					aria-label="Copy cache priority {cacheInfo.priority}"
 				>
 					{clipboard.copiedId === 'priority'
@@ -270,7 +270,7 @@
 					<button
 						type="button"
 						onclick={() => clipboard.copy(publicKey, 'pubkey')}
-						class="text-[10px] font-mono {clipboard.failedId === 'pubkey' ? 'text-status-danger' : 'text-accent'} hover:underline cursor-pointer rounded px-1 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
+						class="text-[10px] font-mono {clipboard.failedId === 'pubkey' ? 'text-status-danger' : 'text-accent-soft-fg'} hover:underline cursor-pointer rounded px-1 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
 					>
 						{clipboard.copiedId === 'pubkey'
 							? '✓ Copied'
