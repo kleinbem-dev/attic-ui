@@ -6,11 +6,13 @@ export class ClipboardFeedback {
 	failedId = $state<string | null>(null);
 	#timer: ReturnType<typeof setTimeout> | null = null;
 	#destroyed = false;
+	#seq = 0;
 
 	async copy(text: string, id = 'default'): Promise<boolean> {
+		const seq = ++this.#seq;
 		try {
 			await navigator.clipboard.writeText(text);
-			if (this.#destroyed) return true;
+			if (this.#destroyed || seq !== this.#seq) return true;
 			if (this.#timer) clearTimeout(this.#timer);
 			this.copiedId = id;
 			this.failedId = null;
@@ -20,7 +22,7 @@ export class ClipboardFeedback {
 			}, 2000);
 			return true;
 		} catch {
-			if (this.#destroyed) return false;
+			if (this.#destroyed || seq !== this.#seq) return false;
 			if (this.#timer) clearTimeout(this.#timer);
 			this.copiedId = null;
 			this.failedId = id;

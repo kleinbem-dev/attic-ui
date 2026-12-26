@@ -116,7 +116,7 @@
 				icon: '🔍',
 				onSelect: () => {
 					if (focusSearchTimer) clearTimeout(focusSearchTimer);
-					// Defer past CommandPalette's close effect cleanup, which restores prior focus.
+					// Run after CommandPalette closes so focus lands on the search input.
 					focusSearchTimer = setTimeout(() => {
 						focusSearchTimer = null;
 						inspectorRef?.focusSearch();
@@ -336,10 +336,9 @@
 			if (res.ok && res.data) {
 				activeNarInfo = res.data;
 				inspectionSource = source;
-				const fallbackStoreDir =
-					effectiveEndpoint === PUBLIC_NIXOS_CACHE
-						? '/nix/store'
-						: (cacheInfo?.storeDir ?? '/nix/store');
+				const fallbackStoreDir = isPublicNixCache(effectiveEndpoint)
+					? '/nix/store'
+					: (cacheInfo?.storeDir ?? '/nix/store');
 				inspectedTarget = {
 					endpoint: effectiveEndpoint,
 					cacheName: effectiveCache,
