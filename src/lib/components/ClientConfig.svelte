@@ -69,7 +69,7 @@
 					tabindex={selected ? 0 : -1}
 					onclick={() => (activeTab = tab.id)}
 					class="text-xs font-semibold px-2.5 py-1 rounded-md transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent {selected
-						? 'bg-accent/10 text-accent'
+						? 'bg-accent-soft text-accent-soft-fg'
 						: 'text-muted hover:text-heading'}"
 				>
 					{tab.label}

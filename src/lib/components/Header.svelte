@@ -21,14 +21,14 @@
 		<div class="flex items-center gap-3 min-w-0">
 			<span
 				aria-hidden="true"
-				class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-xl font-bold text-accent shadow-sm"
+				class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-xl font-bold text-accent-soft-fg shadow-sm"
 			>
 				📦
 			</span>
 			<div class="min-w-0">
 				<div class="flex items-center gap-2">
 					<h1 class="text-lg font-bold tracking-tight text-heading">Attic UI</h1>
-					<span class="rounded bg-accent/10 px-1.5 py-0.5 text-[10px] font-semibold text-accent uppercase tracking-wider">
+					<span class="rounded bg-accent-soft px-1.5 py-0.5 text-[10px] font-semibold text-accent-soft-fg uppercase tracking-wider">
 						Binary Cache
 					</span>
 				</div>

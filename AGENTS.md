@@ -4,6 +4,8 @@ Guidance for AI assistants working on `attic-ui`.
 
 ## Architecture
 
+See `docs/architecture.md` for module boundaries and invariants.
+
 `attic-ui` is a pure static Single-Page Application (`ssr = false`, `prerender = true` via `@sveltejs/adapter-static`) for inspecting Attic and Nix HTTP binary caches:
 
 - `src/lib/attic-api.ts`: Pure protocol parser, URL/scheme sanitizer, origin-isolated token storage (`attic-tokens`), snippet generator, and optional `./config.json` loader. Keep free of Svelte runtime imports so `node --test` runs directly against `.ts` sources.

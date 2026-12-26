@@ -434,7 +434,7 @@
 		</div>
 
 		<div class="flex items-center gap-2 text-xs">
-			<span class="rounded-full bg-accent/10 border border-accent/20 px-3 py-1 font-mono text-accent">
+			<span class="rounded-full bg-accent-soft border border-accent/20 px-3 py-1 font-mono text-accent-soft-fg">
 				Active Cache: {activeCacheLabel}
 			</span>
 		</div>
