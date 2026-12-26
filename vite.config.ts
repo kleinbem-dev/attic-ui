@@ -5,7 +5,10 @@ export default defineConfig(({ mode }) => {
 	const env = loadEnv(mode, '.', 'ATTIC_');
 	const target = env.ATTIC_PROXY_TARGET || 'https://cache.nixos.org';
 	const targetUrl = new URL(target);
-	const isLoopback = ['localhost', '127.0.0.1', '[::1]'].includes(targetUrl.hostname);
+	const isLoopback =
+		targetUrl.hostname === 'localhost' ||
+		targetUrl.hostname === '[::1]' ||
+		/^127\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(targetUrl.hostname);
 	if (
 		(targetUrl.protocol !== 'https:' && targetUrl.protocol !== 'http:') ||
 		(targetUrl.protocol === 'http:' && !isLoopback)
@@ -22,7 +25,8 @@ export default defineConfig(({ mode }) => {
 		}
 	};
 
-	const serve = { port: 4173, host: true, proxy };
+	// Keep loopback proxy targets off network-reachable listeners.
+	const serve = { port: 4173, host: isLoopback ? '127.0.0.1' : true, proxy };
 
 	return defineWebConfig({
 		server: serve,
