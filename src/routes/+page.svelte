@@ -25,6 +25,7 @@
 		resolveInitialTarget,
 		resolvePublicKey,
 		saveTokenForEndpoint,
+		storeDirFromPath,
 		tokenWithheld,
 		updateBreadcrumbTrail
 	} from '#lib/attic-api';
@@ -52,7 +53,11 @@
 	let isInspecting = $state(false);
 	let inspectorError = $state('');
 	let inspectionSource = $state('');
-	let inspectedTarget = $state.raw<{ endpoint: string; cacheName: string } | null>(null);
+	let inspectedTarget = $state.raw<{
+		endpoint: string;
+		cacheName: string;
+		storeDir: string;
+	} | null>(null);
 	let historyTrail = $state.raw<BreadcrumbItem[]>([]);
 
 	let configTab = $state<ConfigTab>('nixos');
@@ -63,6 +68,7 @@
 	let testController: AbortController | null = null;
 	let inspectController: AbortController | null = null;
 	let retestTimer: ReturnType<typeof setTimeout> | null = null;
+	let focusSearchTimer: ReturnType<typeof setTimeout> | null = null;
 
 	const paletteClipboard = new ClipboardFeedback();
 
@@ -71,6 +77,7 @@
 		testController?.abort();
 		inspectController?.abort();
 		if (retestTimer) clearTimeout(retestTimer);
+		if (focusSearchTimer) clearTimeout(focusSearchTimer);
 		paletteClipboard.destroy();
 	});
 
@@ -107,7 +114,14 @@
 				title: 'Inspect Nix Store Path',
 				category: 'Actions',
 				icon: '🔍',
-				onSelect: () => queueMicrotask(() => inspectorRef?.focusSearch())
+				onSelect: () => {
+					if (focusSearchTimer) clearTimeout(focusSearchTimer);
+					// Run after CommandPalette closes so focus lands on the search input.
+					focusSearchTimer = setTimeout(() => {
+						focusSearchTimer = null;
+						inspectorRef?.focusSearch();
+					}, 0);
+				}
 			},
 			{
 				id: 'test-connection',
@@ -322,7 +336,14 @@
 			if (res.ok && res.data) {
 				activeNarInfo = res.data;
 				inspectionSource = source;
-				inspectedTarget = { endpoint: effectiveEndpoint, cacheName: effectiveCache };
+				const fallbackStoreDir = isPublicNixCache(effectiveEndpoint)
+					? '/nix/store'
+					: (cacheInfo?.storeDir ?? '/nix/store');
+				inspectedTarget = {
+					endpoint: effectiveEndpoint,
+					cacheName: effectiveCache,
+					storeDir: storeDirFromPath(res.data.storePath, fallbackStoreDir)
+				};
 				historyTrail = updateBreadcrumbTrail(historyTrail, res.data.storePath);
 
 				if (syncHistory) {
@@ -376,10 +397,12 @@
 			cacheName = initial.cacheName;
 			token = loadTokenForEndpoint(storage, initial.endpoint, window.location.origin);
 
-			const initialPath =
-				params.get('path') || cfg.samples?.[0]?.hash || DEFAULT_UPSTREAM_SAMPLES[0].hash;
 			void testConnection();
-			void inspectPath(initialPath, Boolean(params.get('path')));
+			if (!inspectController) {
+				const initialPath =
+					params.get('path') || cfg.samples?.[0]?.hash || DEFAULT_UPSTREAM_SAMPLES[0].hash;
+				void inspectPath(initialPath, Boolean(params.get('path')));
+			}
 		})();
 
 		return () => {
@@ -444,7 +467,7 @@
 		source={inspectionSource}
 		endpoint={inspectedTarget ? inspectedTarget.endpoint : endpoint}
 		cacheName={inspectedTarget ? inspectedTarget.cacheName : cacheName}
-		storeDir={cacheInfo?.storeDir}
+		storeDir={inspectedTarget?.storeDir}
 		{samples}
 		{historyTrail}
 		onSearch={(path) => void inspectPath(path)}

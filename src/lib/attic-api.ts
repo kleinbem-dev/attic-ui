@@ -71,8 +71,20 @@ export function resolveEndpoint(endpoint: string, baseOrigin = defaultBaseOrigin
 	const trimmed = endpoint.trim();
 	const parsed = parseEndpointUrl(trimmed, baseOrigin);
 	if (!parsed) return '';
-	const canonical = trimmed.startsWith('/') ? trimmed : parsed.href;
-	return canonical.replace(/\/+$/, '');
+	const stripped = (trimmed.startsWith('/') ? trimmed : parsed.href).replace(/\/+$/, '');
+	return stripped || parsed.origin;
+}
+
+/**
+ * Derives the Nix store directory from a full store path (e.g. `/nix/store/abc-foo` -> `/nix/store`),
+ * falling back to the provided directory when no path is available.
+ */
+export function storeDirFromPath(storePath: string | undefined, fallback = '/nix/store'): string {
+	if (storePath) {
+		const lastSlash = storePath.lastIndexOf('/');
+		if (lastSlash > 0) return storePath.slice(0, lastSlash);
+	}
+	return fallback.replace(/\/+$/, '') || '/nix/store';
 }
 
 /**
@@ -413,7 +425,12 @@ function readTokenMap(storage: StorageLike, baseOrigin?: string): Record<string,
 
 		// Migrate single-slot legacy keys once without leaking across origins.
 		const legacyToken = storage.getItem('attic-token');
-		const legacyOrigin = storage.getItem('attic-token-origin') || baseOrigin || '';
+		const savedEndpoint = storage.getItem('attic-endpoint') ?? '';
+		const savedOrigin =
+			savedEndpoint && !isPublicNixCache(savedEndpoint)
+				? endpointOrigin(savedEndpoint, baseOrigin)
+				: '';
+		const legacyOrigin = storage.getItem('attic-token-origin') || savedOrigin || baseOrigin || '';
 		if (legacyToken?.trim() && legacyOrigin) {
 			map[legacyOrigin] ??= legacyToken;
 			storage.setItem(TOKENS_KEY, JSON.stringify(map));

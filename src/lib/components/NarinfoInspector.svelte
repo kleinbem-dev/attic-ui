@@ -1,6 +1,11 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
-	import { formatBytes, getNarDownloadUrl, getNarinfoUrl } from '#lib/attic-api';
+	import {
+		formatBytes,
+		getNarDownloadUrl,
+		getNarinfoUrl,
+		storeDirFromPath
+	} from '#lib/attic-api';
 	import { ClipboardFeedback } from '#lib/clipboard.svelte';
 	import type { BreadcrumbItem, NarInfo, SamplePath } from '#lib/types';
 
@@ -58,9 +63,10 @@
 		return Array.from(groups.entries());
 	});
 
+	const effectiveStoreDir = $derived(storeDirFromPath(narInfo?.storePath, storeDir));
+
 	function formatStoreEntry(entry: string): string {
-		const cleanStore = storeDir.replace(/\/+$/, '') || '/nix/store';
-		return entry.startsWith('/') ? entry : `${cleanStore}/${entry}`;
+		return entry.startsWith('/') ? entry : `${effectiveStoreDir}/${entry}`;
 	}
 
 	function selectHash(hashOrRef: string) {

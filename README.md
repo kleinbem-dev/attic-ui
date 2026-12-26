@@ -7,7 +7,7 @@ Built as a zero-SSR static SPA with SvelteKit, Svelte 5 Runes, Tailwind CSS 4, a
 ## Features
 
 - **Live Cache Telemetry**: Queries `/nix-cache-info` with latency measurement, `StoreDir` / `Priority` / `WantMassQuery` inspection, and private-cache bearer-token authentication.
-- **Closure & `.narinfo` Inspector**: Parses `.narinfo` metadata (`StorePath`, `NarHash`, `FileHash`, compression ratio, `Deriver`, `References`, cryptographic `Sig` entries, `CA`), supports interactive reference traversal with breadcrumb history, and falls back to `cache.nixos.org` for upstream paths when configured.
+- **Closure & `.narinfo` Inspector**: Parses `.narinfo` metadata (`StorePath`, `NarHash`, `FileHash`, compression ratio, `Deriver`, `References`, cryptographic `Sig` entries, `CA`), supports interactive reference traversal with breadcrumb history, and falls back to `cache.nixos.org` for upstream paths by default (even without `config.json`; disable via `"upstreamFallback": false`).
 - **Origin-Scoped Token Safety**: Withholds bearer tokens over non-loopback plain HTTP, scopes saved tokens strictly per endpoint origin, and rejects non-HTTP(S) URL schemes.
 - **Client Setup Snippets**: Generates copy-ready `NixOS` / flake configuration, `nix.conf` settings, and `attic` CLI commands.
 - **Command Palette (`⌘K` / `/`)**: Keyboard-first navigation across path search, cache presets, snippet copying, and theme switching.

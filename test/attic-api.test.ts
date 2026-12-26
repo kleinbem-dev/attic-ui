@@ -22,6 +22,7 @@ import {
 	resolveInitialTarget,
 	resolvePublicKey,
 	saveTokenForEndpoint,
+	storeDirFromPath,
 	type StorageLike,
 	tokenWithheld,
 	updateBreadcrumbTrail
@@ -577,6 +578,38 @@ describe('Target resolution, presets, public keys, and breadcrumb state', () => 
 		assert.equal(relSnippets.cacheUrl, 'http://localhost:4173/proxy-cache/my%20cache');
 		assert.match(relSnippets.cli, /attic login localhost http:\/\/localhost:4173\/proxy-cache/);
 		assert.match(relSnippets.cli, /'localhost:my cache'/);
+	});
+
+	it('normalizes root endpoint "/" to the parsed origin while keeping relative prefixes', () => {
+		assert.equal(resolveEndpoint('/', 'https://attic.example.org'), 'https://attic.example.org');
+		assert.equal(resolveEndpoint('/proxy-cache/', 'https://attic.example.org'), '/proxy-cache');
+	});
+
+	it('migrates unscoped legacy tokens to the saved non-public endpoint origin', () => {
+		const storage = createMemoryStorage({
+			'attic-token': 'legacy-fleet-secret',
+			'attic-endpoint': 'https://cache-a.example.org'
+		});
+		assert.equal(
+			loadTokenForEndpoint(storage, 'https://cache-a.example.org', 'https://other.example.org'),
+			'legacy-fleet-secret'
+		);
+		assert.equal(
+			loadTokenForEndpoint(storage, 'https://other.example.org', 'https://other.example.org'),
+			''
+		);
+	});
+
+	it('derives storeDir from the inspected storePath rather than stale cache metadata', () => {
+		assert.equal(
+			storeDirFromPath(`/nix/store/${SAMPLE_HASH}-jq-1.8.2`, '/custom/store'),
+			'/nix/store'
+		);
+		assert.equal(
+			storeDirFromPath(`/custom/store/${SAMPLE_HASH}-foo-1.0`, '/nix/store'),
+			'/custom/store'
+		);
+		assert.equal(storeDirFromPath(undefined, '/custom/store/'), '/custom/store');
 	});
 
 	it('appends, rewinds, and caps closure breadcrumb history cleanly', () => {
