@@ -171,7 +171,7 @@
 							type="button"
 							disabled={isLoading}
 							onclick={() => selectHash(sample.hash)}
-							class="rounded-md border border-line bg-bg px-2 py-0.5 text-[11px] font-mono text-fg hover:text-accent hover:border-accent/40 disabled:opacity-50 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
+							class="rounded-md border border-line bg-bg px-2 py-0.5 text-[11px] font-mono text-fg hover:text-accent-soft-fg hover:border-accent/40 disabled:opacity-50 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
 							title={sample.description ? `${sample.name} — ${sample.description}` : sample.name}
 						>
 							{sample.name}
@@ -187,7 +187,7 @@
 			<button
 				type="button"
 				onclick={goBack}
-				class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-line bg-bg hover:text-accent hover:border-accent/40 text-[11px] font-mono cursor-pointer shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
+				class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-line bg-bg hover:text-accent-soft-fg hover:border-accent/40 text-[11px] font-mono cursor-pointer shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
 			>
 				← Back
 			</button>
@@ -267,7 +267,7 @@
 							href={narinfoUrl}
 							target="_blank"
 							rel="noopener noreferrer"
-							class="text-muted hover:text-accent flex items-center gap-1 transition-colors rounded px-1 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
+							class="text-muted hover:text-accent-soft-fg flex items-center gap-1 transition-colors rounded px-1 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
 						>
 							<span>View .narinfo ↗</span>
 						</a>
@@ -277,7 +277,7 @@
 							href={narDownloadUrl}
 							target="_blank"
 							rel="noopener noreferrer"
-							class="text-muted hover:text-accent flex items-center gap-1 transition-colors rounded px-1 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
+							class="text-muted hover:text-accent-soft-fg flex items-center gap-1 transition-colors rounded px-1 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
 						>
 							<span>Download NAR ⤓</span>
 						</a>
@@ -389,7 +389,7 @@
 									<button
 										type="button"
 										onclick={() => selectHash(ref)}
-										class="w-full text-left py-1.5 px-2 hover:bg-surface text-fg hover:text-accent transition-colors rounded cursor-pointer truncate block focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
+										class="w-full text-left py-1.5 px-2 hover:bg-surface text-fg hover:text-accent-soft-fg transition-colors rounded cursor-pointer truncate block focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
 										title={`Inspect ${fullRef}`}
 									>
 										{fullRef}

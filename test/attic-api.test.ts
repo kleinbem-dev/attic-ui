@@ -15,6 +15,7 @@ import {
 	PUBLIC_NIXOS_CACHE,
 	PUBLIC_NIXOS_KEY,
 	parseCacheInfo,
+	parseEndpointUrl,
 	parseNarInfo,
 	parseRuntimeConfig,
 	queryCacheInfo,
@@ -644,5 +645,11 @@ describe('Target resolution, presets, public keys, and breadcrumb state', () => 
 			cappedTwo.map((t) => t.label),
 			['glibc-2.44', 'curl-8.22.0']
 		);
+	});
+
+	it('rejects slash-backslash relative URL bypasses', () => {
+		assert.equal(parseEndpointUrl('/\\evil.example/cache', 'https://cache.example'), null);
+		assert.equal(parseEndpointUrl('/..//evil.example', 'https://cache.example'), null);
+		assert.equal(getNarDownloadUrl('https://cache.example', 'main', '/\\evil.example/a.nar'), '');
 	});
 });

@@ -129,7 +129,7 @@
 					<button
 						type="button"
 						onclick={() => onSelectPreset(preset)}
-						class="rounded px-2 py-1 border border-line bg-bg hover:text-accent hover:border-accent/40 transition-colors font-mono cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
+						class="rounded px-2 py-1 border border-line bg-bg hover:text-accent-soft-fg hover:border-accent/40 transition-colors font-mono cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
 					>
 						{preset.label}
 					</button>
